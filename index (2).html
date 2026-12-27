@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Faa 💕</title>
+<style>
+:root{--bg:#ffffff;--cover:#f8c8d8;--gold:#d9789c;--paper:#fff0f5;--ink:#33131f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);font-family:Georgia,serif;padding:16px}
+.book{width:min(360px,100%);min-height:500px;border-radius:6px 18px 18px 6px;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 20px 40px #b0587833}
+#cover{background:var(--cover);color:#7a2448;border-left:14px solid #eea5bf}
+#pages{display:none;background:var(--paper);color:var(--ink);border-left:14px solid var(--cover)}
+h1{margin:0 0 24px}h2{margin-top:0}
+p{line-height:1.7;white-space:pre-line}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:2px solid var(--gold);margin:6px}
+input{width:180px;text-align:center;letter-spacing:4px}
+button{background:var(--gold);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.3}
+#msg{min-height:1.7em}
+.open{animation:open .7s ease}
+@keyframes open{from{transform:perspective(900px) rotateY(-80deg);transform-origin:left}to{transform:perspective(900px) rotateY(0);transform-origin:left}}
+body{padding:24px 52px 24px 24px!important;overflow-x:hidden}
+#cover{position:relative;justify-content:space-between;padding:56px 36px;background:#f6b8c9;color:#8d3457;border-left:16px solid #e99ab5;border-radius:10px 26px 26px 10px;box-shadow:6px 6px 0 #fff,9px 9px 0 #e2bd62,0 20px 40px #b0587855}
+#cover::before{content:"";position:absolute;inset:14px;border:5px double #d97598;border-radius:18px;pointer-events:none}
+.flower{position:absolute;font-size:36px;color:#c95f86}
+h1{font-style:italic;font-weight:normal}
+.strap{position:relative;align-self:flex-end;margin-right:-44px;width:65%;height:58px;background:#ee9db7;border-radius:30px 6px 6px 30px;box-shadow:0 4px 8px #9c456033}
+#cover .heart{position:absolute;left:-40px;top:-14px;width:86px;height:86px;margin:0;padding:0;border:0;background:none}
+.heart svg{width:100%;filter:drop-shadow(0 4px 4px #7a244855)}
+body{background:radial-gradient(circle,#fbe4ec 0%,#e8b9ca 100%) fixed!important}
+.book{position:relative;z-index:1}
+.float{position:fixed;bottom:-50px;color:#c9688c;opacity:.55;pointer-events:none;animation:float linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(30deg)}}
+</style>
+</head>
+<body>
+<span class="float" style="left:2%;font-size:23px;animation-duration:17s;animation-delay:-4s">♥</span>
+<span class="float" style="left:10%;font-size:31px;animation-duration:10s;animation-delay:-0s">♥</span>
+<span class="float" style="left:18%;font-size:24px;animation-duration:17s;animation-delay:-7s">♥</span>
+<span class="float" style="left:26%;font-size:31px;animation-duration:17s;animation-delay:-15s">♥</span>
+<span class="float" style="left:34%;font-size:20px;animation-duration:12s;animation-delay:-4s">❀</span>
+<span class="float" style="left:42%;font-size:28px;animation-duration:9s;animation-delay:-2s">♥</span>
+<span class="float" style="left:50%;font-size:34px;animation-duration:9s;animation-delay:-9s">♥</span>
+<span class="float" style="left:58%;font-size:24px;animation-duration:16s;animation-delay:-12s">❀</span>
+<span class="float" style="left:66%;font-size:29px;animation-duration:15s;animation-delay:-14s">♥</span>
+<span class="float" style="left:74%;font-size:27px;animation-duration:10s;animation-delay:-1s">♥</span>
+<span class="float" style="left:82%;font-size:31px;animation-duration:12s;animation-delay:-8s">❀</span>
+<span class="float" style="left:90%;font-size:29px;animation-duration:13s;animation-delay:-13s">❀</span>
+
+
+<form class="book" id="cover">
+  <span class="flower" style="top:8px;left:8px">❀</span>
+  <span class="flower" style="top:8px;right:8px">❀</span>
+  <span class="flower" style="bottom:8px;left:8px">❀</span>
+  <span class="flower" style="bottom:8px;right:8px">❀</span>
+  <h1>❦<br>For Faa</h1>
+  <div class="strap">
+    <button class="heart" aria-label="Open the book">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 90C20 68 6 50 6 32C6 7 38 2 50 25C62 2 94 7 94 32C94 50 80 68 50 90Z" fill="#e8bd5a" stroke="#b8862f" stroke-width="4"/>
+        <circle cx="50" cy="44" r="8" fill="#7a5418"/>
+        <path d="M46 48H54L57 66H43Z" fill="#7a5418"/>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p>Enter the code, then tap the heart</p>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off">
+    <p id="msg"></p>
+  </div>
+</form>
+
+<div class="book" id="pages">
+  <h2 id="title"></h2>
+  <p id="text"></p>
+  <div>
+    <button id="prev">Back</button>
+    <button id="next">Next</button>
+  </div>
+</div>
+
+<script>
+// CHANGE THESE
+const CODE = "1234";
+const PAGES = [
+  ["Hi you", "I made this little book just for you.\nTurn the page."],
+  ["When we met", "Write how you met here."],
+  ["Things I love about you", "Your smile.\nYour laugh.\nThe way you care."],
+  ["Last page", "Thank you for being mine.\nI love you ❤️"]
+];
+
+const $ = id => document.getElementById(id);
+let n = 0;
+function show(){
+  $("title").textContent = PAGES[n][0];
+  $("text").textContent = PAGES[n][1];
+  $("prev").disabled = n === 0;
+  $("next").disabled = n === PAGES.length - 1;
+  const p = $("pages");
+  p.classList.remove("open"); void p.offsetWidth; p.classList.add("open");
+}
+$("cover").onsubmit = e => {
+  e.preventDefault();
+  if ($("code").value === CODE){
+    $("cover").style.display = "none";
+    $("pages").style.display = "flex";
+    show();
+  } else {
+    $("msg").textContent = "Wrong code, try again 💭";
+    $("code").value = "";
+  }
+};
+$("prev").onclick = () => { n--; show(); };
+$("next").onclick = () => { n++; show(); };
+</script>
+</body>
+</html>
