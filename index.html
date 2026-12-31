@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Faa 💕</title>
 
 <style>
@@ -27,8 +27,6 @@ body {
   padding:20px;
   overflow-x:hidden;
 }
-
-/* FLOATING HEARTS */
 
 .float {
   position:fixed;
@@ -136,17 +134,15 @@ button:disabled {
   opacity:.3;
 }
 
-#msg { min-height:1.7em; }
-
-/* OPEN BOOK */
+/* BOOK */
 
 #pages {
   display:none;
-  width:min(760px,calc(100vw - 30px));
+  width:min(800px,calc(100vw - 30px));
   height:500px;
   position:relative;
-  perspective:1800px;
-  filter:drop-shadow(0 25px 25px #71344c55);
+  perspective:2200px;
+  filter:drop-shadow(0 25px 25px #71344c44);
 }
 
 .spread {
@@ -156,8 +152,6 @@ button:disabled {
   border-radius:8px;
   overflow:hidden;
 }
-
-/* BOOK PAGES */
 
 .left-page,
 .right-page {
@@ -220,15 +214,34 @@ p {
   font-size:12px;
 }
 
-/* STACKED PAPER AT LEFT */
+/* SPINE */
+
+.spine {
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:13px;
+  transform:translateX(-50%);
+  background:linear-gradient(
+    to right,
+    #c88c9f,
+    #fff0f5,
+    #d6a5b4
+  );
+  z-index:8;
+  pointer-events:none;
+}
+
+/* STACKED PAPER ON LEFT */
 
 .paper-stack {
   position:absolute;
   left:0;
   top:5px;
   bottom:5px;
-  width:25px;
-  z-index:7;
+  width:28px;
+  z-index:9;
   pointer-events:none;
 }
 
@@ -236,7 +249,7 @@ p {
   position:absolute;
   top:0;
   bottom:0;
-  width:19px;
+  width:22px;
   border-radius:5px 0 0 5px;
   background:linear-gradient(
     to right,
@@ -248,31 +261,12 @@ p {
   box-shadow:-2px 0 3px #6d354422;
 }
 
-/* SPINE */
-
-.spine {
-  position:absolute;
-  left:50%;
-  top:0;
-  bottom:0;
-  width:12px;
-  transform:translateX(-50%);
-  background:linear-gradient(
-    to right,
-    #d6a5b4,
-    #fff0f5,
-    #d6a5b4
-  );
-  z-index:9;
-  pointer-events:none;
-}
-
 /* BLANK TURNING SHEET */
 
 .flip-sheet {
   position:absolute;
-  left:50%;
   top:0;
+  left:50%;
   width:50%;
   height:100%;
   transform-origin:left center;
@@ -284,13 +278,14 @@ p {
 
 .flip-sheet.turning {
   display:block;
-  animation:turnForward 1s cubic-bezier(.55,.05,.35,1) forwards;
+  animation:flipForward 1.15s cubic-bezier(.55,.05,.25,1) forwards;
 }
 
-.flip-sheet.turning-backward {
+.flip-sheet.turning-back {
   display:block;
-  transform:rotateY(-180deg);
-  animation:turnBackward 1s cubic-bezier(.55,.05,.35,1) forwards;
+  left:0;
+  transform-origin:right center;
+  animation:flipBackward 1.15s cubic-bezier(.55,.05,.25,1) forwards;
 }
 
 .sheet-face {
@@ -298,58 +293,81 @@ p {
   inset:0;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
+  overflow:hidden;
   background:
-    linear-gradient(
-      90deg,
-      #e5d1d8 0%,
-      #fffdfd 9%,
-      #fff8fa 70%,
-      #f0dfe5 100%
-    );
-  border-left:1px solid #e4cbd4;
+    linear-gradient(90deg,
+      #d9bfc8 0%,
+      #fffdfd 8%,
+      #fff8fa 65%,
+      #f1dce4 100%);
+}
+
+.sheet-face.front {
   box-shadow:
-    8px 0 18px #58304022,
-    inset 8px 0 15px #b77b8b12;
+    inset 8px 0 12px #9d657522,
+    8px 0 18px #4b233522;
 }
 
 .sheet-face.back {
   transform:rotateY(180deg);
   background:
-    linear-gradient(
-      90deg,
-      #f0dfe5,
+    linear-gradient(90deg,
+      #f0dce3 0%,
       #fff8fa 25%,
-      #fffdfd
-    );
+      #fffdfd 90%,
+      #d8bac5 100%);
   box-shadow:
-    -8px 0 18px #58304022,
-    inset -8px 0 15px #b77b8b12;
+    inset -8px 0 14px #9d657522,
+    -8px 0 18px #4b233522;
 }
 
-@keyframes turnForward {
+/* CURVED EDGE / PAPER LIGHT */
+
+.sheet-face::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:0;
+  width:20px;
+  background:linear-gradient(
+    to left,
+    #9b647522,
+    #ffffff88,
+    transparent
+  );
+}
+
+@keyframes flipForward {
   0% {
     transform:rotateY(0deg);
   }
   25% {
-    transform:rotateY(-35deg);
+    transform:rotateY(-35deg) translateZ(12px);
   }
-  55% {
-    transform:rotateY(-115deg);
+  50% {
+    transform:rotateY(-100deg) translateZ(25px);
+  }
+  75% {
+    transform:rotateY(-150deg) translateZ(12px);
   }
   100% {
     transform:rotateY(-180deg);
   }
 }
 
-@keyframes turnBackward {
+@keyframes flipBackward {
   0% {
-    transform:rotateY(-180deg);
+    transform:rotateY(180deg);
   }
   25% {
-    transform:rotateY(-145deg);
+    transform:rotateY(145deg) translateZ(12px);
   }
-  55% {
-    transform:rotateY(-65deg);
+  50% {
+    transform:rotateY(80deg) translateZ(25px);
+  }
+  75% {
+    transform:rotateY(30deg) translateZ(12px);
   }
   100% {
     transform:rotateY(0deg);
@@ -378,8 +396,6 @@ p {
   cursor:default;
 }
 
-/* MOBILE */
-
 @media(max-width:500px) {
   #pages { height:440px; }
 
@@ -387,8 +403,6 @@ p {
   .right-page {
     padding:35px 15px 65px;
   }
-
-  .spine { width:8px; }
 
   .navigation button {
     padding:8px 12px;
@@ -399,8 +413,6 @@ p {
 </head>
 
 <body>
-
-<!-- FLOATING DECORATIONS -->
 
 <span class="float" style="left:2%;font-size:23px;animation-duration:17s">♥</span>
 <span class="float" style="left:10%;font-size:31px;animation-duration:10s">♥</span>
@@ -415,7 +427,7 @@ p {
 <span class="float" style="left:82%;font-size:31px;animation-duration:12s">❀</span>
 <span class="float" style="left:90%;font-size:29px;animation-duration:13s">❀</span>
 
-<!-- BOOK COVER -->
+<!-- COVER -->
 
 <form class="book" id="cover">
 
@@ -427,7 +439,7 @@ p {
   <h1>❦<br>For Faa</h1>
 
   <div class="strap">
-    <button class="heart" type="submit" aria-label="Open the book">
+    <button class="heart" aria-label="Open the book">
       <svg viewBox="0 0 100 100">
         <path d="M50 90C20 68 6 50 6 32C6 7 38 2 50 25C62 2 94 7 94 32C94 50 80 68 50 90Z"
         fill="#e8bd5a" stroke="#b8862f" stroke-width="4"/>
@@ -445,15 +457,15 @@ p {
 
 </form>
 
-<!-- OPEN BOOK -->
+<!-- BOOK PAGES -->
 
 <div id="pages">
 
   <div class="spread">
 
     <div class="left-page">
-      <h2 id="leftTitle">❦ For Faa</h2>
-      <p id="leftText">A little book made with love. ❤️</p>
+      <h2 id="leftTitle"></h2>
+      <p id="leftText"></p>
       <span class="page-number" id="leftNumber"></span>
     </div>
 
@@ -465,13 +477,8 @@ p {
 
   </div>
 
-  <!-- STACKED PAPER -->
-
   <div class="paper-stack" id="paperStack"></div>
-
   <div class="spine"></div>
-
-  <!-- BLANK SHEET THAT FLIPS -->
 
   <div class="flip-sheet" id="sheet">
     <div class="sheet-face front"></div>
@@ -479,27 +486,19 @@ p {
   </div>
 
   <div class="navigation">
-    <button id="prev" type="button">← Back</button>
-    <button id="next" type="button">Next →</button>
+    <button id="prev">← Back</button>
+    <button id="next">Next →</button>
   </div>
 
 </div>
 
 <script>
-
-// PASSWORD
-
 const CODE = "1234";
-
-// BOOK CONTENT
 
 const PAGES = [
   ["Hi you", "I made this little book just for you.\nTurn the page."],
-
   ["When we met", "Write how you met here."],
-
   ["Things I love about you", "Your smile.\nYour laugh.\nThe way you care."],
-
   ["Last page", "Thank you for being mine.\nI love you ❤️"]
 ];
 
@@ -508,23 +507,19 @@ const $ = id => document.getElementById(id);
 let n = 0;
 let busy = false;
 
-// DISPLAY CURRENT SPREAD
-
 function show() {
-
-  $("title").textContent = PAGES[n][0];
-  $("text").textContent = PAGES[n][1];
-
   if (n === 0) {
     $("leftTitle").textContent = "❦ For Faa";
     $("leftText").textContent = "A little book made with love. ❤️";
     $("leftNumber").textContent = "";
   } else {
-    $("leftTitle").textContent = PAGES[n-1][0];
-    $("leftText").textContent = PAGES[n-1][1];
+    $("leftTitle").textContent = PAGES[n - 1][0];
+    $("leftText").textContent = PAGES[n - 1][1];
     $("leftNumber").textContent = n;
   }
 
+  $("title").textContent = PAGES[n][0];
+  $("text").textContent = PAGES[n][1];
   $("rightNumber").textContent = n + 1;
 
   $("prev").disabled = n === 0;
@@ -533,112 +528,61 @@ function show() {
   updateStack();
 }
 
-// KEEP TURNED PAPERS AT LEFT EDGE
-
 function updateStack() {
-
   const stack = $("paperStack");
   stack.innerHTML = "";
 
   for (let i = 0; i < n; i++) {
-
     const leaf = document.createElement("div");
-
     leaf.className = "stack-leaf";
-
-    leaf.style.left = Math.min(i * 1.4, 8) + "px";
+    leaf.style.left = Math.min(i * 1.5, 9) + "px";
     leaf.style.zIndex = i;
-
     stack.appendChild(leaf);
   }
 }
 
-// OPEN BOOK
-
-$("cover").addEventListener("submit", event => {
-
-  event.preventDefault();
+$("cover").onsubmit = e => {
+  e.preventDefault();
 
   if ($("code").value === CODE) {
-
     $("cover").style.display = "none";
     $("pages").style.display = "block";
-
     show();
-
   } else {
-
     $("msg").textContent = "Wrong code, try again 💭";
     $("code").value = "";
-
   }
-
-});
-
-// PAGE TURNING
+};
 
 function turnPage(direction) {
-
   if (busy) return;
 
   const target = n + direction;
-
   if (target < 0 || target >= PAGES.length) return;
 
   busy = true;
 
   const sheet = $("sheet");
 
-  // Reset animation
-
   sheet.className = "flip-sheet";
-  sheet.style.display = "none";
-
   void sheet.offsetWidth;
 
-  // Show blank paper
-
-  sheet.style.display = "block";
-
   if (direction === 1) {
-
     sheet.classList.add("turning");
-
   } else {
-
-    sheet.classList.add("turning-backward");
-
+    sheet.classList.add("turning-back");
   }
 
-  // Change the actual page only AFTER the paper finishes flipping
-
-  const finish = () => {
-
+  setTimeout(() => {
     n = target;
-
     sheet.className = "flip-sheet";
-    sheet.style.display = "none";
-
     show();
-
     busy = false;
-
-  };
-
-  sheet.addEventListener("animationend", finish, { once:true });
-
+  }, 1160);
 }
 
-// BUTTONS
-
-$("next").addEventListener("click", () => {
-  turnPage(1);
-});
-
-$("prev").addEventListener("click", () => {
-  turnPage(-1);
-});
-
+$("next").onclick = () => turnPage(1);
+$("prev").onclick = () => turnPage(-1);
 </script>
 
 </body>
