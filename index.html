@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,68 +48,290 @@ p{line-height:1.8;white-space:pre-line;font-size:clamp(12px,2vw,16px)}
 .navigation{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:10px}
 .navigation button{font-size:13px;padding:9px 18px}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:340px;max-height:330px}
-.gallery img{width:100%;height:145px;object-fit:cover;border-radius:8px;border:2px solid #efd5df;box-shadow:0 3px 8px #6d354422}
+.gallery img{width:100%;height:145px;object-fit:cover;border-radius:8px;border:2px solid #efd5df;box-shadow:0 3px 8px #6d354422;cursor:zoom-in;transition:transform .2s}
+.gallery img:hover{transform:scale(1.03)}
 .gallery-caption{font-size:12px;color:#9b6a7d;margin-top:8px}
-@media(max-width:600px){#pages{height:470px}.left-page,.right-page{padding:32px 13px 62px}.gallery{gap:5px}.gallery img{height:105px}.navigation button{padding:8px 12px;font-size:12px}}
+
+/* IMAGE LIGHTBOX */
+.lightbox{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:rgba(20,10,15,.9);
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ cursor:zoom-out;
+}
+.lightbox.active{display:flex}
+.lightbox img{
+ max-width:95vw;
+ max-height:88vh;
+ width:auto;
+ height:auto;
+ object-fit:contain;
+ border:4px solid white;
+ border-radius:12px;
+ box-shadow:0 10px 40px #0008;
+ cursor:default;
+}
+.lightbox-close{
+ position:absolute;
+ top:12px;
+ right:16px;
+ color:white;
+ font-family:Arial,sans-serif;
+ font-size:36px;
+ line-height:1;
+ background:transparent;
+ border:0;
+ padding:8px 14px;
+ cursor:pointer;
+}
+
+@media(max-width:600px){
+ #pages{height:470px}
+ .left-page,.right-page{padding:32px 13px 62px}
+ .gallery{gap:5px}
+ .gallery img{height:105px}
+ .navigation button{padding:8px 12px;font-size:12px}
+}
 </style>
 </head>
 <body>
-<span class="float" style="left:2%;font-size:23px;animation-duration:17s">♥</span><span class="float" style="left:10%;font-size:31px;animation-duration:10s">♥</span><span class="float" style="left:18%;font-size:24px;animation-duration:17s">♥</span><span class="float" style="left:26%;font-size:31px;animation-duration:17s">♥</span><span class="float" style="left:34%;font-size:20px;animation-duration:12s">❀</span><span class="float" style="left:42%;font-size:28px;animation-duration:9s">♥</span><span class="float" style="left:50%;font-size:34px;animation-duration:9s">♥</span><span class="float" style="left:58%;font-size:24px;animation-duration:16s">❀</span><span class="float" style="left:66%;font-size:29px;animation-duration:15s">♥</span><span class="float" style="left:74%;font-size:27px;animation-duration:10s">♥</span><span class="float" style="left:82%;font-size:31px;animation-duration:12s">❀</span><span class="float" style="left:90%;font-size:29px;animation-duration:13s">❀</span>
+
+<span class="float" style="left:2%;font-size:23px;animation-duration:17s">♥</span>
+<span class="float" style="left:10%;font-size:31px;animation-duration:10s">♥</span>
+<span class="float" style="left:18%;font-size:24px;animation-duration:17s">♥</span>
+<span class="float" style="left:26%;font-size:31px;animation-duration:17s">♥</span>
+<span class="float" style="left:34%;font-size:20px;animation-duration:12s">❀</span>
+<span class="float" style="left:42%;font-size:28px;animation-duration:9s">♥</span>
+<span class="float" style="left:50%;font-size:34px;animation-duration:9s">♥</span>
+<span class="float" style="left:58%;font-size:24px;animation-duration:16s">❀</span>
+<span class="float" style="left:66%;font-size:29px;animation-duration:15s">♥</span>
+<span class="float" style="left:74%;font-size:27px;animation-duration:10s">♥</span>
+<span class="float" style="left:82%;font-size:31px;animation-duration:12s">❀</span>
+<span class="float" style="left:90%;font-size:29px;animation-duration:13s">❀</span>
+
 <form class="book" id="cover">
-<span class="flower" style="top:8px;left:8px">❀</span><span class="flower" style="top:8px;right:8px">❀</span><span class="flower" style="bottom:8px;left:8px">❀</span><span class="flower" style="bottom:8px;right:8px">❀</span>
+<span class="flower" style="top:8px;left:8px">❀</span>
+<span class="flower" style="top:8px;right:8px">❀</span>
+<span class="flower" style="bottom:8px;left:8px">❀</span>
+<span class="flower" style="bottom:8px;right:8px">❀</span>
 <h1>❦<br>For Faa</h1>
-<div class="strap"><button class="heart" aria-label="Open the book"><svg viewBox="0 0 100 100"><path d="M50 90C20 68 6 50 6 32C6 7 38 2 50 25C62 2 94 7 94 32C94 50 80 68 50 90Z" fill="#e8bd5a" stroke="#b8862f" stroke-width="4"/><circle cx="50" cy="44" r="8" fill="#7a5418"/><path d="M46 48H54L57 66H43Z" fill="#7a5418"/></svg></button></div>
-<div><p>Enter the code, then tap the heart</p><input id="code" type="password" inputmode="numeric" autocomplete="off"><p id="msg"></p></div>
+<div class="strap">
+<button class="heart" aria-label="Open the book" type="submit">
+<svg viewBox="0 0 100 100">
+<path d="M50 90C20 68 6 50 6 32C6 7 38 2 50 25C62 2 94 7 94 32C94 50 80 68 50 90Z" fill="#e8bd5a" stroke="#b8862f" stroke-width="4"/>
+<circle cx="50" cy="44" r="8" fill="#7a5418"/>
+<path d="M46 48H54L57 66H43Z" fill="#7a5418"/>
+</svg>
+</button>
+</div>
+<div>
+<p>Enter the code, then tap the heart</p>
+<input id="code" type="password" inputmode="numeric" autocomplete="off">
+<p id="msg"></p>
+</div>
 </form>
+
 <div id="pages">
 <div class="spread">
-<div class="left-page"><h2 id="leftTitle"></h2><div id="leftContent"></div><span class="page-number" id="leftNumber"></span></div>
-<div class="right-page"><h2 id="title"></h2><div id="content"></div><span class="page-number" id="rightNumber"></span></div>
+<div class="left-page">
+<h2 id="leftTitle"></h2>
+<div id="leftContent"></div>
+<span class="page-number" id="leftNumber"></span>
 </div>
-<div class="paper-stack" id="paperStack"></div><div class="spine"></div>
-<div class="flip-sheet" id="sheet"><div class="sheet-face front"></div><div class="sheet-face back"></div></div>
-<div class="navigation"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="right-page">
+<h2 id="title"></h2>
+<div id="content"></div>
+<span class="page-number" id="rightNumber"></span>
 </div>
+</div>
+<div class="paper-stack" id="paperStack"></div>
+<div class="spine"></div>
+<div class="flip-sheet" id="sheet">
+<div class="sheet-face front"></div>
+<div class="sheet-face back"></div>
+</div>
+<div class="navigation">
+<button id="prev">← Back</button>
+<button id="next">Next →</button>
+</div>
+</div>
+
+<!-- IMAGE POPUP -->
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+<img id="lightboxImage" src="" alt="Enlarged memory">
+</div>
+
 <script>
 const CODE = "1026";
-// Replace the bracketed text with your own memories whenever you're ready.
-const PHOTO_DATA = [{"name":"IMG_8937.webp","src":"photo-01.webp"},{"name":"RobloxScreenShot20260902_223234891.webp","src":"photo-02.webp"},{"name":"RobloxScreenShot20261127_230949471.webp","src":"photo-03.webp"},{"name":"RobloxScreenShot20261130_024708827.webp","src":"photo-04.webp"},{"name":"RobloxScreenShot20261203_224420777.webp","src":"photo-05.webp"},{"name":"RobloxScreenShot20261214_065934216.webp","src":"photo-06.webp"},{"name":"Screenshot 2026-05-16 113502.webp","src":"photo-07.webp"},{"name":"Screenshot 2026-06-21 223136.webp","src":"photo-08.webp"},{"name":"Screenshot 2026-07-29 221948.webp","src":"photo-09.webp"},{"name":"Screenshot 2026-12-11 154955.webp","src":"photo-10.webp"},{"name":"Screenshot 2026-12-24 004055.webp","src":"photo-11.webp"},{"name":"Screenshot 2026-12-27 022756.webp","src":"photo-12.webp"},{"name":"Screenshot 2026-12-29 005337.webp","src":"photo-13.webp"},{"name":"Screenshot 2026-12-29 183231.webp","src":"photo-14.webp"}];
+
+const PHOTO_DATA = [
+ {"name":"IMG_8937.webp","src":"photo-01.webp"},
+ {"name":"RobloxScreenShot20260902_223234891.webp","src":"photo-02.webp"},
+ {"name":"RobloxScreenShot20261127_230949471.webp","src":"photo-03.webp"},
+ {"name":"RobloxScreenShot20261130_024708827.webp","src":"photo-04.webp"},
+ {"name":"RobloxScreenShot20261203_224420777.webp","src":"photo-05.webp"},
+ {"name":"RobloxScreenShot20261214_065934216.webp","src":"photo-06.webp"},
+ {"name":"Screenshot 2026-05-16 113502.webp","src":"photo-07.webp"},
+ {"name":"Screenshot 2026-06-21 223136.webp","src":"photo-08.webp"},
+ {"name":"Screenshot 2026-07-29 221948.webp","src":"photo-09.webp"},
+ {"name":"Screenshot 2026-12-11 154955.webp","src":"photo-10.webp"},
+ {"name":"Screenshot 2026-12-24 004055.webp","src":"photo-11.webp"},
+ {"name":"Screenshot 2026-12-27 022756.webp","src":"photo-12.webp"},
+ {"name":"Screenshot 2026-12-29 005337.webp","src":"photo-13.webp"},
+ {"name":"Screenshot 2026-12-29 183231.webp","src":"photo-14.webp"}
+];
+
 const pages = [
  {title:"Hi you",text:"I made this little book just for you.\nTurn the page."},
  {title:"How it all started",text:"It all started with one little nudge.\nFrom a small moment online to someone who became important to me.\n\nOur story: Ukiller Live, TikTok, and Instagram."},
  {title:"10 February 2026",text:"A date I’ll always remember.\n10/2/2026 — the day I confessed to you.\n\nA little date that became a special part of our story."},
  {title:"When you came into my life",text:"Somehow, the ordinary days became memories worth keeping.\n\nI’m glad our paths crossed."},
  {title:"Things I appreciate about you",text:"Your kindness, your little ways, and the moments we share.\n\nThere are still so many things I want to tell you."},
- ...Array.from({length:Math.ceil(PHOTO_DATA.length/4)},(_,i)=>({title:i===0?"Our little memories":"More memories",photos:PHOTO_DATA.slice(i*4,(i+1)*4)})),
+ ...Array.from({length:Math.ceil(PHOTO_DATA.length/4)},(_,i)=>({
+  title:i===0?"Our little memories":"More memories",
+  photos:PHOTO_DATA.slice(i*4,(i+1)*4)
+ })),
  {title:"A little reminder",text:"You don't have to be perfect, and you don't have to have everything figured out.\n\nI hope you remember that you deserve kindness, patience, and happiness."},
  {title:"A letter for Faa",text:"Thank you for being part of my story.\n\nI hope this little book reminds you of the moments we've shared and how much I appreciate them. ♡"},
  {title:"The end… for now",text:"This is not the end of our memories.\n\nThere are still more pages waiting to be written. ❤️"}
 ];
+
 const $=id=>document.getElementById(id);
 let n=0,busy=false;
+
 function makeContent(page){
  if(page.photos){
-  const gallery=document.createElement("div");gallery.className="gallery";
-  page.photos.forEach(photo=>{const img=document.createElement("img");img.src=photo.src;img.alt="A shared memory";gallery.appendChild(img)});
-  const caption=document.createElement("div");caption.className="gallery-caption";caption.textContent="little moments worth keeping ♡";
-  const wrap=document.createElement("div");wrap.append(gallery,caption);return wrap;
+  const gallery=document.createElement("div");
+  gallery.className="gallery";
+
+  page.photos.forEach(photo=>{
+   const img=document.createElement("img");
+   img.src="images/"+photo.src;
+   img.alt="A shared memory";
+   img.loading="lazy";
+   gallery.appendChild(img);
+  });
+
+  const caption=document.createElement("div");
+  caption.className="gallery-caption";
+  caption.textContent="little moments worth keeping ♡";
+
+  const wrap=document.createElement("div");
+  wrap.append(gallery,caption);
+  return wrap;
  }
- const p=document.createElement("p");p.textContent=page.text||"";return p;
+
+ const p=document.createElement("p");
+ p.textContent=page.text||"";
+ return p;
 }
+
 function setPage(titleId,contentId,numId,page,index){
  $(titleId).textContent=page.title;
- const holder=$(contentId);holder.replaceChildren(makeContent(page));
+ const holder=$(contentId);
+ holder.replaceChildren(makeContent(page));
  $(numId).textContent=index>=0?index+1:"";
 }
+
 function show(){
- if(n===0){setPage("leftTitle","leftContent","leftNumber",{title:"❦ For Faa",text:"A little book made with love. ❤️"},-1)}
- else setPage("leftTitle","leftContent","leftNumber",pages[n-1],n-1);
+ if(n===0){
+  setPage("leftTitle","leftContent","leftNumber",{
+   title:"❦ For Faa",
+   text:"A little book made with love. ❤️"
+  },-1);
+ }else{
+  setPage("leftTitle","leftContent","leftNumber",pages[n-1],n-1);
+ }
+
  setPage("title","content","rightNumber",pages[n],n);
- $("prev").disabled=n===0;$("next").disabled=n===pages.length-1;updateStack();
+ $("prev").disabled=n===0;
+ $("next").disabled=n===pages.length-1;
+ updateStack();
 }
-function updateStack(){const stack=$("paperStack");stack.innerHTML="";for(let i=0;i<n;i++){const leaf=document.createElement("div");leaf.className="stack-leaf";leaf.style.left=Math.min(i*1.5,9)+"px";leaf.style.zIndex=i;stack.appendChild(leaf)}}
-$("cover").onsubmit=e=>{e.preventDefault();if($("code").value===CODE){$("cover").style.display="none";$("pages").style.display="block";show()}else{$("msg").textContent="Wrong code, try again 💭";$("code").value=""}};
-function turnPage(direction){if(busy)return;const target=n+direction;if(target<0||target>=pages.length)return;busy=true;const sheet=$("sheet");sheet.className="flip-sheet";void sheet.offsetWidth;sheet.classList.add(direction===1?"turning":"turning-back");setTimeout(()=>{n=target;sheet.className="flip-sheet";show();busy=false},1160)}
-$("next").onclick=()=>turnPage(1);$("prev").onclick=()=>turnPage(-1);
+
+function updateStack(){
+ const stack=$("paperStack");
+ stack.innerHTML="";
+ for(let i=0;i<n;i++){
+  const leaf=document.createElement("div");
+  leaf.className="stack-leaf";
+  leaf.style.left=Math.min(i*1.5,9)+"px";
+  leaf.style.zIndex=i;
+  stack.appendChild(leaf);
+ }
+}
+
+$("cover").onsubmit=e=>{
+ e.preventDefault();
+ if($("code").value===CODE){
+  $("cover").style.display="none";
+  $("pages").style.display="block";
+  show();
+ }else{
+  $("msg").textContent="Wrong code, try again 💭";
+  $("code").value="";
+ }
+};
+
+function turnPage(direction){
+ if(busy)return;
+ const target=n+direction;
+ if(target<0||target>=pages.length)return;
+
+ busy=true;
+ const sheet=$("sheet");
+ sheet.className="flip-sheet";
+ void sheet.offsetWidth;
+ sheet.classList.add(direction===1?"turning":"turning-back");
+
+ setTimeout(()=>{
+  n=target;
+  sheet.className="flip-sheet";
+  show();
+  busy=false;
+ },1160);
+}
+
+$("next").onclick=()=>turnPage(1);
+$("prev").onclick=()=>turnPage(-1);
+
+/* CLICK IMAGE TO ENLARGE */
+const lightbox=$("lightbox");
+const lightboxImage=$("lightboxImage");
+
+document.addEventListener("click",e=>{
+ const img=e.target.closest(".gallery img");
+
+ if(img){
+  lightboxImage.src=img.src;
+  lightbox.classList.add("active");
+ }
+});
+
+function closeLightbox(){
+ lightbox.classList.remove("active");
+ lightboxImage.src="";
+}
+
+$("lightboxClose").onclick=closeLightbox;
+
+lightbox.onclick=e=>{
+ if(e.target===lightbox){
+  closeLightbox();
+ }
+};
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeLightbox();
+ }
+});
 </script>
-</body></html>
+</body>
+</html>
