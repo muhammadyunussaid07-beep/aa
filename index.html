@@ -347,7 +347,9 @@ p{
  transition:transform .2s;
 }
 
-.gallery img:hover{transform:scale(1.03)}
+.gallery img:hover{
+ transform:scale(1.03);
+}
 
 .gallery-caption{
  font-size:12px;
@@ -369,7 +371,9 @@ p{
  cursor:zoom-out;
 }
 
-.lightbox.active{display:flex}
+.lightbox.active{
+ display:flex;
+}
 
 .lightbox img{
  max-width:95vw;
@@ -397,52 +401,12 @@ p{
  cursor:pointer;
 }
 
-/* YOUTUBE MUSIC PLAYER */
-
-#musicBox{
- position:fixed;
- right:12px;
- bottom:12px;
- width:200px;
- height:200px;
- z-index:1000;
- border-radius:12px;
- overflow:hidden;
- box-shadow:0 5px 20px #71344c55;
- background:#f6b8c9;
-}
-
-#musicLabel{
- position:absolute;
- top:0;
- left:0;
- right:0;
- z-index:2;
- padding:5px;
- text-align:center;
- font:12px Arial,sans-serif;
- color:#fff;
- background:#6d3544cc;
- pointer-events:none;
-}
-
-#youtube-player{
- width:200px;
- height:200px;
-}
-
 @media(max-width:600px){
  #pages{height:470px}
  .left-page,.right-page{padding:32px 13px 62px}
  .gallery{gap:5px}
  .gallery img{height:105px}
  .navigation button{padding:8px 12px;font-size:12px}
- #musicBox{
-  width:200px;
-  height:200px;
-  right:8px;
-  bottom:8px;
- }
 }
 </style>
 </head>
@@ -522,88 +486,17 @@ p{
 
 </div>
 
-<!-- YOUTUBE MUSIC PLAYER -->
-<div id="musicBox">
- <div id="musicLabel">♫ seasons — wave to earth</div>
- <div id="youtube-player"></div>
-</div>
-
 <!-- IMAGE POPUP -->
+
 <div class="lightbox" id="lightbox">
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
 <img id="lightboxImage" src="" alt="Enlarged memory">
 </div>
 
+<!-- AUDIO ELEMENT FOR FUTURE MP3 -->
+<audio id="backgroundMusic" preload="auto"></audio>
+
 <script>
-
-/* MUSIC SETTINGS */
-
-const CHORUS_START = 49;
-let player;
-let musicRequested = false;
-
-function startMusic(){
-
- musicRequested = true;
-
- if(player && player.seekTo){
-
-  player.seekTo(CHORUS_START,true);
-  player.playVideo();
-
- }
-
-}
-
-/* LOAD YOUTUBE PLAYER API */
-
-const tag = document.createElement("script");
-tag.src = "https://www.youtube.com/iframe_api";
-document.head.appendChild(tag);
-
-window.onYouTubeIframeAPIReady = function(){
-
- player = new YT.Player("youtube-player",{
-  width:"200",
-  height:"200",
-  videoId:"aMX2JOzKoDY",
-
-  playerVars:{
-   autoplay:0,
-   controls:0,
-   playsinline:1,
-   rel:0,
-   loop:0
-  },
-
-  events:{
-
-   onReady:function(){
-
-    if(musicRequested){
-     startMusic();
-    }
-
-   },
-
-   onStateChange:function(event){
-
-    /* REPEAT FROM CHORUS WHEN SONG ENDS */
-
-    if(event.data === YT.PlayerState.ENDED){
-
-     player.seekTo(CHORUS_START,true);
-     player.playVideo();
-
-    }
-
-   }
-
-  }
-
- });
-
-};
 
 const CODE = "1026";
 
@@ -663,6 +556,7 @@ function makeContent(page){
   page.photos.forEach(photo=>{
 
    const img=document.createElement("img");
+
    img.src=photo.src;
    img.alt="A shared memory";
    img.loading="lazy";
@@ -750,10 +644,6 @@ $("cover").onsubmit=e=>{
   $("pages").style.display="block";
 
   show();
-
-  /* START MUSIC WHEN THE BOOK OPENS */
-
-  startMusic();
 
  }else{
 
