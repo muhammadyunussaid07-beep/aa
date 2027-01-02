@@ -357,8 +357,6 @@ p{
  margin-top:8px;
 }
 
-/* IMAGE LIGHTBOX */
-
 .lightbox{
  display:none;
  position:fixed;
@@ -480,41 +478,40 @@ p{
 </div>
 
 <div class="navigation">
-<button id="prev">← Back</button>
-<button id="next">Next →</button>
+<button id="prev" type="button">← Back</button>
+<button id="next" type="button">Next →</button>
 </div>
 
 </div>
-
-<!-- IMAGE POPUP -->
 
 <div class="lightbox" id="lightbox">
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
 <img id="lightboxImage" src="" alt="Enlarged memory">
 </div>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="backgroundMusic" src="seasons.mp3" preload="auto"></audio>
+<!-- MUSIC -->
+<audio id="backgroundMusic" src="seasons.mp3" preload="auto" loop></audio>
 
 <script>
 
 const CODE = "1026";
+const CHORUS_START = 49;
 
 const PHOTO_DATA = [
- {"name":"IMG_8937.webp","src":"photo-01.webp"},
- {"name":"RobloxScreenShot20260902_223234891.webp","src":"photo-02.webp"},
- {"name":"RobloxScreenShot20261127_230949471.webp","src":"photo-03.webp"},
- {"name":"RobloxScreenShot20261130_024708827.webp","src":"photo-04.webp"},
- {"name":"RobloxScreenShot20261203_224420777.webp","src":"photo-05.webp"},
- {"name":"RobloxScreenShot20261214_065934216.webp","src":"photo-06.webp"},
- {"name":"Screenshot 2026-05-16 113502.webp","src":"photo-07.webp"},
- {"name":"Screenshot 2026-06-21 223136.webp","src":"photo-08.webp"},
- {"name":"Screenshot 2026-07-29 221948.webp","src":"photo-09.webp"},
- {"name":"Screenshot 2026-12-11 154955.webp","src":"photo-10.webp"},
- {"name":"Screenshot 2026-12-24 004055.webp","src":"photo-11.webp"},
- {"name":"Screenshot 2026-12-27 022756.webp","src":"photo-12.webp"},
- {"name":"Screenshot 2026-12-29 005337.webp","src":"photo-13.webp"},
- {"name":"Screenshot 2026-12-29 183231.webp","src":"photo-14.webp"}
+ {name:"IMG_8937.webp",src:"photo-01.webp"},
+ {name:"RobloxScreenShot20260902_223234891.webp",src:"photo-02.webp"},
+ {name:"RobloxScreenShot20261127_230949471.webp",src:"photo-03.webp"},
+ {name:"RobloxScreenShot20261130_024708827.webp",src:"photo-04.webp"},
+ {name:"RobloxScreenShot20261203_224420777.webp",src:"photo-05.webp"},
+ {name:"RobloxScreenShot20261214_065934216.webp",src:"photo-06.webp"},
+ {name:"Screenshot 2026-05-16 113502.webp",src:"photo-07.webp"},
+ {name:"Screenshot 2026-06-21 223136.webp",src:"photo-08.webp"},
+ {name:"Screenshot 2026-07-29 221948.webp",src:"photo-09.webp"},
+ {name:"Screenshot 2026-12-11 154955.webp",src:"photo-10.webp"},
+ {name:"Screenshot 2026-12-24 004055.webp",src:"photo-11.webp"},
+ {name:"Screenshot 2026-12-27 022756.webp",src:"photo-12.webp"},
+ {name:"Screenshot 2026-12-29 005337.webp",src:"photo-13.webp"},
+ {name:"Screenshot 2026-12-29 183231.webp",src:"photo-14.webp"}
 ];
 
 const pages = [
@@ -543,34 +540,38 @@ const pages = [
 ];
 
 const $=id=>document.getElementById(id);
+const music=$("backgroundMusic");
 
 let n=0,busy=false;
-
-/* MUSIC SETTINGS */
-
-const backgroundMusic=$("backgroundMusic");
-const CHORUS_START=49;
+let musicStarted=false;
 
 function startMusic(){
 
- backgroundMusic.currentTime=CHORUS_START;
+ if(musicStarted)return;
+ musicStarted=true;
 
- backgroundMusic.play().catch(error=>{
-  console.log("Audio playback could not start:",error);
- });
+ music.currentTime=CHORUS_START;
+
+ const playPromise=music.play();
+
+ if(playPromise){
+  playPromise.catch(error=>{
+   console.log("Music playback failed:",error);
+   musicStarted=false;
+  });
+ }
 
 }
 
-/* REPLAY FROM CHORUS WHEN SONG ENDS */
+music.addEventListener("loadedmetadata",()=>{
+ if(musicStarted && music.currentTime<CHORUS_START){
+  music.currentTime=CHORUS_START;
+ }
+});
 
-backgroundMusic.addEventListener("ended",()=>{
-
- backgroundMusic.currentTime=CHORUS_START;
-
- backgroundMusic.play().catch(error=>{
-  console.log("Audio replay could not start:",error);
- });
-
+music.addEventListener("ended",()=>{
+ music.currentTime=CHORUS_START;
+ music.play().catch(error=>console.log(error));
 });
 
 function makeContent(page){
@@ -583,7 +584,6 @@ function makeContent(page){
   page.photos.forEach(photo=>{
 
    const img=document.createElement("img");
-
    img.src=photo.src;
    img.alt="A shared memory";
    img.loading="lazy";
@@ -661,20 +661,19 @@ function updateStack(){
 
 }
 
-/* OPEN BOOK + START MUSIC */
-
 $("cover").onsubmit=e=>{
 
  e.preventDefault();
 
  if($("code").value===CODE){
 
+  // Start music after the user submits the correct password.
+  startMusic();
+
   $("cover").style.display="none";
   $("pages").style.display="block";
 
   show();
-
-  startMusic();
 
  }else{
 
