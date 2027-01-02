@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -492,8 +493,8 @@ p{
 <img id="lightboxImage" src="" alt="Enlarged memory">
 </div>
 
-<!-- AUDIO ELEMENT FOR FUTURE MP3 -->
-<audio id="backgroundMusic" preload="auto"></audio>
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" src="seasons.mp3" preload="auto"></audio>
 
 <script>
 
@@ -544,6 +545,33 @@ const pages = [
 const $=id=>document.getElementById(id);
 
 let n=0,busy=false;
+
+/* MUSIC SETTINGS */
+
+const backgroundMusic=$("backgroundMusic");
+const CHORUS_START=49;
+
+function startMusic(){
+
+ backgroundMusic.currentTime=CHORUS_START;
+
+ backgroundMusic.play().catch(error=>{
+  console.log("Audio playback could not start:",error);
+ });
+
+}
+
+/* REPLAY FROM CHORUS WHEN SONG ENDS */
+
+backgroundMusic.addEventListener("ended",()=>{
+
+ backgroundMusic.currentTime=CHORUS_START;
+
+ backgroundMusic.play().catch(error=>{
+  console.log("Audio replay could not start:",error);
+ });
+
+});
 
 function makeContent(page){
 
@@ -633,6 +661,8 @@ function updateStack(){
 
 }
 
+/* OPEN BOOK + START MUSIC */
+
 $("cover").onsubmit=e=>{
 
  e.preventDefault();
@@ -643,6 +673,8 @@ $("cover").onsubmit=e=>{
   $("pages").style.display="block";
 
   show();
+
+  startMusic();
 
  }else{
 
